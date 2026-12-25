@@ -58,6 +58,7 @@ export default function Command() {
           const title = kb.modifiers
             ? `${kb.modifiers} + ${kb.key}`
             : `${kb.key}`;
+          const multiline = kb.arg.includes("\n");
           const accessories = [];
           if (kb.description)
             accessories.push({
@@ -73,7 +74,13 @@ export default function Command() {
               key={`${kb.key}-${kb.dispatcher}-${idx}`}
               title={title}
               accessories={accessories}
-              keywords={[title, kb.description, kb.arg]}
+              keywords={[
+                title,
+                kb.description,
+                kb.dispatcher,
+                kb.arg,
+                kb.submap,
+              ]}
               icon={Icon.Keyboard}
               actions={
                 <ActionPanel>
@@ -86,6 +93,9 @@ export default function Command() {
               }
               detail={
                 <List.Item.Detail
+                  markdown={
+                    multiline ? kb.arg.replace(/^/gm, "    ") : undefined
+                  }
                   metadata={
                     <List.Item.Detail.Metadata>
                       <List.Item.Detail.Metadata.Label
@@ -102,10 +112,12 @@ export default function Command() {
                           text={kb.dispatcher || "-"}
                         />
                       </List.Item.Detail.Metadata.TagList>
-                      <List.Item.Detail.Metadata.Label
-                        title="Argument"
-                        text={kb.arg || "-"}
-                      />
+                      {!multiline && (
+                        <List.Item.Detail.Metadata.Label
+                          title="Argument"
+                          text={kb.arg || "-"}
+                        />
+                      )}
                       <List.Item.Detail.Metadata.Separator />
                       {kb.description ? (
                         <List.Item.Detail.Metadata.Label

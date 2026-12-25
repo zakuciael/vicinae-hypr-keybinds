@@ -9,6 +9,19 @@ This is a standalone fork of [sovereign's hypr-keybinds extension](https://githu
 
 <img src="assets/preview.png" alt="Hyprland keybinds in Vicinae" width="500" />
 
+## Legacy and Lua configs
+
+Legacy binds show the dispatcher and argument reported by Hyprland.
+For Lua binds, the extension reads `$XDG_CONFIG_HOME/hypr/hyprland.lua`
+or `~/.config/hypr/hyprland.lua` without executing it. You can search for
+a command, a dispatcher such as `hl.dsp.window.close`, or a function body.
+
+The extension matches `hl.bind` calls by key, modifiers, and submap.
+It follows local Lua modules and handles simple variables and numeric
+workspace loops. If the file is missing, the syntax is unsupported, or
+the number of actions for a shortcut differs, you may see Hyprland's
+callback ID. Add a description to dynamic binds to make them searchable.
+
 ## Build with Nix
 
 ```sh

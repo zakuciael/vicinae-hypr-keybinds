@@ -127,8 +127,19 @@ async function readBinds(): Promise<RawHyprBind[]> {
 export async function getHyprlandKeybinds(): Promise<HyprBind[]> {
   const rawBinds = await readBinds();
 
+  const luaBinds = rawBinds.filter(
+    ({ dispatcher }) =>
+      dispatcher === "__lua" ||
+      dispatcher.startsWith("HL.Dispatcher(") ||
+      dispatcher.startsWith("function: "),
+  );
+  if (luaBinds.length) {
+    const { fillLuaActions } = await import("./lua");
+    await fillLuaActions(luaBinds);
+  }
+
   return rawBinds.map((bind) => {
-    let key = bind.key;
+    let key = bind.catch_all ? "catchall" : bind.key;
     if (!key && bind.keycode) key = keycodeToKey(bind.keycode);
     if (bind.mouse) key = mapMouseKey(key);
     const modifiers = modmaskToString(bind.modmask);

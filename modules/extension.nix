@@ -41,7 +41,10 @@
 
         # vici build checks whether tsc starts but ignores its exit status.
         doCheck = true;
-        checkPhase = "node_modules/.bin/tsc --noEmit";
+        checkPhase = ''
+          node_modules/.bin/tsc --noEmit
+          node --test src/utils/lua.test.mjs
+        '';
       };
 
       packages.default = self'.packages.hypr-keybinds;
