@@ -20,8 +20,10 @@ The default package and `hypr-keybinds` both build the extension with
 Vicinae's `mkVicinaeExtension`. The `result` directory contains the extension.
 Building it leaves your Vicinae installation unchanged.
 
-To run the extension, Vicinae needs a running Hyprland session and
-`hyprctl` on its path. The extension reads `hyprctl -j binds`.
+Start Vicinae in your Hyprland session. The extension uses `XDG_RUNTIME_DIR`
+and `HYPRLAND_INSTANCE_SIGNATURE` to find the [Hyprland command socket](https://wiki.hypr.land/ipc/).
+It requests the active keybinds directly when you open the command.
+
 The extension reads key names from `/usr/include/linux/input-event-codes.h`.
 Without that file, it displays numeric codes such as `code:24` instead of `Q`.
 

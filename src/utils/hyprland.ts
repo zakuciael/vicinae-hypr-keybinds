@@ -1,8 +1,8 @@
-import { exec } from "node:child_process";
-import { promisify } from "node:util";
 import { readFileSync, existsSync } from "node:fs";
+import { createConnection } from "node:net";
+import { join } from "node:path";
+import { json } from "node:stream/consumers";
 
-const execAsync = promisify(exec);
 const HEADER_PATH = "/usr/include/linux/input-event-codes.h";
 
 function loadEvdevKeycodes(): Record<number, string> {
@@ -52,7 +52,7 @@ export type HyprBind = {
   submap: string;
 };
 
-interface HyprctlBind {
+interface RawHyprBind {
   locked: boolean;
   mouse: boolean;
   release: boolean;
@@ -91,12 +91,41 @@ function mapMouseKey(key: string): string {
   return key;
 }
 
-export async function getHyprlandKeybinds(): Promise<HyprBind[]> {
-  const { stdout } = await execAsync("hyprctl -j binds", {
-    timeout: 10000,
-  });
+async function readBinds(): Promise<RawHyprBind[]> {
+  const { XDG_RUNTIME_DIR, HYPRLAND_INSTANCE_SIGNATURE } = process.env;
+  if (!XDG_RUNTIME_DIR || !HYPRLAND_INSTANCE_SIGNATURE) {
+    throw new Error(
+      "Vicinae needs XDG_RUNTIME_DIR and HYPRLAND_INSTANCE_SIGNATURE to find Hyprland.",
+    );
+  }
 
-  const rawBinds: HyprctlBind[] = JSON.parse(stdout);
+  const path = join(
+    XDG_RUNTIME_DIR,
+    "hypr",
+    HYPRLAND_INSTANCE_SIGNATURE,
+    ".socket.sock",
+  );
+  const socket = createConnection(path);
+  const timeout = setTimeout(() => {
+    socket.destroy(new Error("Timed out waiting for Hyprland keybinds."));
+  }, 10_000);
+
+  try {
+    // Hyprland closes the command socket after sending the full JSON reply.
+    socket.write("j/binds");
+    const binds = await json(socket);
+    if (!Array.isArray(binds)) {
+      throw new Error("Hyprland returned an invalid keybind list.");
+    }
+    return binds;
+  } finally {
+    clearTimeout(timeout);
+    socket.destroy();
+  }
+}
+
+export async function getHyprlandKeybinds(): Promise<HyprBind[]> {
+  const rawBinds = await readBinds();
 
   return rawBinds.map((bind) => {
     let key = bind.key;
