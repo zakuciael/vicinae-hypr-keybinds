@@ -1,0 +1,29 @@
+node_modules
+.envrc
+
+# agent-hygiene
+.scratch/
+.agent/
+.claude/
+.codex/
+.cursor/rules/
+.cursor/skills/
+.cursor/hooks/
+AGENTS.md
+CLAUDE.md
+GLOSSARY.md
+GEMINI.md
+.cursorrules
+**/.scratch/**
+**/.agent/**
+**/.claude/**
+**/.codex/**
+**/.cursor/rules/**
+**/.cursor/skills/**
+**/.cursor/hooks/**
+**/AGENTS.md
+**/CLAUDE.md
+**/GLOSSARY.md
+**/GEMINI.md
+**/.cursorrules
+# end agent-hygiene
