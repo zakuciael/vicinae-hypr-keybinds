@@ -33,6 +33,12 @@
           ];
         };
 
+        postPatch = ''
+          substituteInPlace src/utils/hyprland.ts \
+            --replace-fail "/usr/include/linux/input-event-codes.h" \
+              "${pkgs.linuxHeaders}/include/linux/input-event-codes.h"
+        '';
+
         # vici build checks whether tsc starts but ignores its exit status.
         doCheck = true;
         checkPhase = "node_modules/.bin/tsc --noEmit";
