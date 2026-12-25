@@ -1,32 +1,44 @@
-<img src="assets/extension_icon.png" alt="hypr-keybinds" width="96" />
+<img src="assets/extension_icon.png" alt="" width="96" />
 
-# Hyprland Keybinds (Vicinae Extension)
+# Hyprland keybinds for Vicinae
 
-Look at what your binds are in a hyprland config file.
+Run **Show Hyprland Keybinds** in Vicinae to search your active keybinds.
+Select **Show Details** to see the dispatcher, argument, and flags.
 
-<img src="assets/preview.png" alt="Preview" width="500" />
+This is a standalone fork of [sovereign's hypr-keybinds extension](https://github.com/vicinaehq/extensions/tree/c27cc657ec6a16f24c8b202bfbd3d9c600fdf632/extensions/hypr-keybinds).
 
-## Features
+<img src="assets/preview.png" alt="Hyprland keybinds in Vicinae" width="500" />
 
-- Display all of your keybinds in a list with sweet detail!
+## Build with Nix
 
-## Requirements
-
-- Linux with Hyprland
-- [vicinae](https://github.com/vicinaehq/vicinae)
-
-## Commands
-
-- `Show Hyprland Keybinds` — List your hyprland keybinds.
-
-
-## Commments
-
-You can add comments to your keybinds config file to explain what each bind does. These comments will be displayed in the extension. ( See the blue text in the preview image at the top)
-
+```sh
+nix build
+nix flake check
 ```
-bind = SUPER, Q, killactive # Kill active window
+
+The default package and `hypr-keybinds` both build the extension with
+Vicinae's `mkVicinaeExtension`. The `result` directory contains the extension.
+Building it leaves your Vicinae installation unchanged.
+
+To run the extension, Vicinae needs a running Hyprland session and
+`hyprctl` on its path. The extension reads `hyprctl -j binds`.
+The extension reads key names from `/usr/include/linux/input-event-codes.h`.
+Without that file, it displays numeric codes such as `code:24` instead of `Q`.
+
+## Development
+
+```sh
+nix develop
+npm ci
+npm run build -- --out="$(mktemp -d)"
 ```
+
+Run `nix fmt` to format Nix, JSON, Markdown, JavaScript, and TypeScript.
+The development shell installs Git hooks that check formatting, generated
+flake files, the npm lockfile, and Conventional Commit messages.
+
+Edit the files in [modules](modules) to change the flake. Run
+`nix run .#write-flake` after changing inputs or the flake description.
 
 ## License
 
