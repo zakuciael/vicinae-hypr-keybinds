@@ -53,6 +53,23 @@ The Nix build uses `input-event-codes.h` from `pkgs.linuxHeaders`.
 Plain npm builds read `/usr/include/linux/input-event-codes.h`.
 Without the header, the extension displays numeric codes such as `code:24` instead of `Q`.
 
+### Override the Linux headers
+
+Both Nix packages accept a `linuxHeaders` override. You can use any package
+that provides `include/linux/input-event-codes.h`.
+
+For example, to use headers from your configured NixOS kernel, add this
+expression to your Vicinae extensions list in a NixOS module. This example
+assumes you named the flake input `vicinae-hypr-keybinds`.
+
+```nix
+(inputs.vicinae-hypr-keybinds.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
+  linuxHeaders = pkgs.makeLinuxHeaders {
+    inherit (config.boot.kernelPackages.kernel) src version;
+  };
+})
+```
+
 ## Development
 
 ```sh
