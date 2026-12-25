@@ -26,14 +26,26 @@
       "mode": "view"
     }
   ],
+  "preferences": [
+    {
+      "name": "luaConfigPath",
+      "title": "Config File Path",
+      "description": "Path to your Hyprland Lua config. Leave blank to use the default.",
+      "type": "textfield",
+      "required": false,
+      "placeholder": "~/.config/hypr/hyprland.lua"
+    }
+  ],
   "scripts": {
     "build": "vici build",
     "dev": "vici develop"
   },
   "dependencies": {
-    "@vicinae/api": "^0.22.2"
+    "@vicinae/api": "^0.22.2",
+    "luaparse": "^0.3.1"
   },
   "devDependencies": {
+    "@types/luaparse": "^0.2.13",
     "typescript": "^5.9.2"
   }
 }

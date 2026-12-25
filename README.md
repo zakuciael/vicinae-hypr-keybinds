@@ -7,7 +7,32 @@ Select **Show Details** to see the dispatcher, argument, and flags.
 
 This is a standalone fork of [sovereign's hypr-keybinds extension](https://github.com/vicinaehq/extensions/tree/c27cc657ec6a16f24c8b202bfbd3d9c600fdf632/extensions/hypr-keybinds).
 
-<img src="assets/preview.png" alt="Hyprland keybinds in Vicinae" width="500" />
+<img src="assets/preview.png" alt="Vicinae shows the Lua dispatcher hl.dsp.window.fullscreen and its arguments for SUPER + F" width="500" />
+
+## Legacy and Lua configs
+
+Legacy binds show the dispatcher and argument reported by Hyprland.
+For Lua binds, the extension reads your config without executing it.
+You can search for a command, a dispatcher such as `hl.dsp.window.close`,
+or a function body.
+
+The extension matches `hl.bind` calls by key, modifiers, and submap.
+It follows local Lua modules and handles simple variables and numeric
+workspace loops. If the file is missing, the syntax is unsupported, or
+the number of actions for a shortcut differs, you may see Hyprland's
+callback ID. Add a description to dynamic binds to make them searchable.
+
+## Extension preferences
+
+If you start Hyprland with `--config` or `-c`, open **Vicinae Settings**
+and select **Hyprland Keybinds**. Enter the same Lua file in **Config File Path**.
+Use an absolute path or a path starting with `~/`.
+
+<img src="assets/settings.png" alt="Hyprland Keybinds preferences with Config File Path set to ~/.config/hypr/desktop.lua" width="500" />
+
+Leave the field blank to use `$XDG_CONFIG_HOME/hypr/hyprland.lua`.
+If `XDG_CONFIG_HOME` is unset, the extension uses `~/.config/hypr/hyprland.lua`.
+Legacy binds ignore this setting.
 
 ## Build with Nix
 
