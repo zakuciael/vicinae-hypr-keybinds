@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { parse, type Expression, type Node, type Statement } from "luaparse";
 
 type Action = { dispatcher: string; arg: string };
@@ -143,7 +143,19 @@ function parseConfig(source: Buffer) {
   return { tree, callParts, action, assignment };
 }
 
-async function readActions(root: string) {
+function configPath(preference?: string) {
+  const path = preference?.trim();
+  if (path)
+    return path.startsWith("~/") ? join(homedir(), path.slice(2)) : path;
+  return join(
+    process.env.XDG_CONFIG_HOME || join(homedir(), ".config"),
+    "hypr",
+    "hyprland.lua",
+  );
+}
+
+async function readActions(filePath: string) {
+  const root = dirname(filePath);
   const actions = new Map<string, Action[]>();
   const visited = new Set<string>();
   // Bound the work for nested loops. The default config generates workspace binds this way.
@@ -219,7 +231,7 @@ async function readActions(root: string) {
     }
     await visit(tree.body, new Map(), "");
   }
-  await load("hyprland.lua");
+  await load(basename(filePath));
   return actions;
 }
 
@@ -227,14 +239,10 @@ async function readActions(root: string) {
  * Fill only groups that have the same number of active and configured actions.
  * Hyprland preserves registration order for multiple actions on one chord.
  */
-export async function fillLuaActions(
-  binds: Binding[],
-  root = join(
-    process.env.XDG_CONFIG_HOME || join(homedir(), ".config"),
-    "hypr",
-  ),
-) {
-  const actions = await readActions(root).catch(() => undefined);
+export async function fillLuaActions(binds: Binding[], preference?: string) {
+  const actions = await readActions(configPath(preference)).catch(
+    () => undefined,
+  );
   if (!actions) return;
 
   const groups = new Map<string, Binding[]>();

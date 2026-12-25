@@ -8,8 +8,10 @@ import { fillLuaActions } from "./lua.ts";
 test("match active Lua actions by shortcut and submap before formatting keys", async (t) => {
   const root = await mkdtemp(join(tmpdir(), "hypr-binds-"));
   t.after(() => rm(root, { recursive: true, force: true }));
+  const config = join(root, "desktop.lua");
+  await writeFile(config, 'require("shortcuts")');
   await writeFile(
-    join(root, "hyprland.lua"),
+    join(root, "shortcuts.lua"),
     `
     local mod = "SUPER"
     hl.bind(mod .. "+code:24", hl.dsp.exec_cmd("kitty --title 'a, b'"))
@@ -34,7 +36,7 @@ test("match active Lua actions by shortcut and submap before formatting keys", a
     { ...bind, key: "0", keycode: 0 },
     bind,
   ];
-  await fillLuaActions(binds, root);
+  await fillLuaActions(binds, config);
   assert.deepEqual(
     binds.map(({ dispatcher, arg }) => [dispatcher, arg]),
     [

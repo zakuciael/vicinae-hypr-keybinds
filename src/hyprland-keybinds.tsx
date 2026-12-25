@@ -2,6 +2,7 @@ import React from "react";
 import {
   List,
   Detail,
+  getPreferenceValues,
   showToast,
   ActionPanel,
   Action,
@@ -23,7 +24,10 @@ export default function Command() {
       setIsLoading(true);
       setError(null);
       try {
-        const binds = await getHyprlandKeybinds();
+        const { luaConfigPath } = getPreferenceValues<{
+          luaConfigPath?: string;
+        }>();
+        const binds = await getHyprlandKeybinds(luaConfigPath);
         setKeybinds(binds);
       } catch (e: any) {
         console.error(e);

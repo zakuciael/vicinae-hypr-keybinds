@@ -124,7 +124,9 @@ async function readBinds(): Promise<RawHyprBind[]> {
   }
 }
 
-export async function getHyprlandKeybinds(): Promise<HyprBind[]> {
+export async function getHyprlandKeybinds(
+  luaConfigPath?: string,
+): Promise<HyprBind[]> {
   const rawBinds = await readBinds();
 
   const luaBinds = rawBinds.filter(
@@ -135,7 +137,7 @@ export async function getHyprlandKeybinds(): Promise<HyprBind[]> {
   );
   if (luaBinds.length) {
     const { fillLuaActions } = await import("./lua");
-    await fillLuaActions(luaBinds);
+    await fillLuaActions(luaBinds, luaConfigPath);
   }
 
   return rawBinds.map((bind) => {
