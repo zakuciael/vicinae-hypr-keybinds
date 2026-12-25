@@ -2,7 +2,7 @@
 
 # Hyprland keybinds for Vicinae
 
-Run **Show Hyprland Keybinds** in Vicinae to search your active keybinds.
+Run **Search Hyprland Keybinds** in Vicinae to search your active keybinds.
 Select **Show Details** to see the dispatcher, argument, and flags.
 
 This is a standalone fork of [sovereign's hypr-keybinds extension](https://github.com/vicinaehq/extensions/tree/c27cc657ec6a16f24c8b202bfbd3d9c600fdf632/extensions/hypr-keybinds).

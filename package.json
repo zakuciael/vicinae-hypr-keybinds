@@ -1,8 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/vicinaehq/vicinae/refs/heads/main/extra/schemas/extension.json",
-  "name": "hypr-keybinds",
-  "title": "hypr keybinds",
-  "description": "Will show you your hyprland keybinds in case you forget.",
+  "name": "vicinae-hypr-keybinds",
+  "title": "Hyprland Keybinds",
+  "description": "Search active Hyprland keybinds and inspect their actions.",
   "categories": [
     "System"
   ],
@@ -10,16 +10,19 @@
   "platforms": [
     "Linux"
   ],
-  "author": "sovereign",
+  "owner": "zakuciael",
+  "author": "zakuciael",
   "contributors": [],
-  "pastContributors": [],
+  "pastContributors": [
+    "sovereign"
+  ],
   "icon": "extension_icon.png",
   "commands": [
     {
       "name": "hyprland-keybinds",
-      "title": "Show Hyprland Keybinds",
-      "subtitle": "Check your keybinds",
-      "description": "Displays your keybinds in a readable format",
+      "title": "Search Hyprland Keybinds",
+      "subtitle": "Active keybinds",
+      "description": "Find a keybind by key, modifier, description, or argument.",
       "mode": "view"
     }
   ],

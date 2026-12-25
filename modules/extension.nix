@@ -20,7 +20,7 @@
     }:
     {
       packages.hypr-keybinds = inputs'.vicinae.lib.mkVicinaeExtension {
-        pname = "vicinae-extension-hypr-keybinds";
+        pname = (pkgs.lib.importJSON ../package.json).name;
         version = "0";
         src = pkgs.lib.fileset.toSource {
           root = ../.;
