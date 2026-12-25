@@ -43,7 +43,7 @@ export default function Command() {
   if (error) {
     return (
       <Detail
-        markdown={`Failed to load keybinds from hyprctl\n\nError: ${error}\n\nMake sure Hyprland is running and hyprctl is available.`}
+        markdown={`Failed to load Hyprland keybinds\n\n${error}\n\nMake sure Vicinae is running in your Hyprland session.`}
       />
     );
   }
