@@ -7,7 +7,7 @@ Select **Show Details** to see the dispatcher, argument, and flags.
 
 This is a standalone fork of [sovereign's hypr-keybinds extension](https://github.com/vicinaehq/extensions/tree/c27cc657ec6a16f24c8b202bfbd3d9c600fdf632/extensions/hypr-keybinds).
 
-<img src="assets/preview.png" alt="Hyprland keybinds in Vicinae" width="500" />
+<img src="assets/preview.png" alt="Vicinae shows the Lua dispatcher hl.dsp.window.fullscreen and its arguments for SUPER + F" width="500" />
 
 ## Legacy and Lua configs
 
