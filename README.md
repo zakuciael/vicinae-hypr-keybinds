@@ -24,8 +24,9 @@ Start Vicinae in your Hyprland session. The extension uses `XDG_RUNTIME_DIR`
 and `HYPRLAND_INSTANCE_SIGNATURE` to find the [Hyprland command socket](https://wiki.hypr.land/ipc/).
 It requests the active keybinds directly when you open the command.
 
-The extension reads key names from `/usr/include/linux/input-event-codes.h`.
-Without that file, it displays numeric codes such as `code:24` instead of `Q`.
+The Nix build uses `input-event-codes.h` from `pkgs.linuxHeaders`.
+Plain npm builds read `/usr/include/linux/input-event-codes.h`.
+Without the header, the extension displays numeric codes such as `code:24` instead of `Q`.
 
 ## Development
 
